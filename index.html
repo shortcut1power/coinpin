@@ -146,7 +146,8 @@ $('rot').onchange=()=>{if(cx)redraw()};
 addEventListener('resize',()=>layoutFrame());
 // ---- Leaderboard ----
 // Cloud: paste your Firebase Realtime Database URL below (see README). Empty = local-only board.
-const DB_URL='PASTE_FIREBASE_URL_HERE';
+const DB_URL='https://arras-8171e-default-rtdb.asia-southeast1.firebasedatabase.app/
+';
 const CLOUD=/^https:\/\/.+firebase(io\.com|database\.app)/.test(DB_URL);
 const DB=DB_URL.replace(/\/+$/,'');
 let lastRun=null;

@@ -138,7 +138,7 @@ function tick(t){
 function reveal(){ // circle on: show answer 2s then load; off: load instantly
   if($('circ').checked){view={k:1,x:0,y:0};layoutFrame();nextT=setTimeout(next,2000)}else next();
 }
-$('skip').onclick=()=>{if(!running)return;stopSeg();st.over=true;ring(items.find(x=>x.t),false);reveal()};
+$('skip').onclick=()=>{if(!running)return;stopSeg();setup()}; // new target, same round, timer keeps counting
 $('giveup').onclick=startRun;
 $('mb').onclick=startRun;
 $('circ').onchange=()=>{showRing()};
@@ -161,10 +161,10 @@ async function lbLoad(){
 async function showLB(){
   lbOpen=true;if(running){stopSeg();pendingStart=true}
   $('lb').style.display='flex';$('lbt').textContent='Loading…';
-  $('lbn').textContent=CLOUD?'Ranked by tanks found, then fastest total time.':'Cloud not configured yet — showing scores saved on this browser only.';
+  $('lbn').textContent=CLOUD?'Ranked by fastest total time.':'Cloud not configured yet — showing scores saved on this browser only.';
   try{
     const rows=(await lbLoad()).filter(r=>r&&typeof r.name==='string').map(r=>({name:r.name.slice(0,20),found:+r.found||0,time:+r.time||0,wrong:+r.wrong||0}))
-      .sort((a,b)=>b.found-a.found||a.time-b.time).slice(0,50);
+      .sort((a,b)=>a.time-b.time).slice(0,50);
     const t=document.createElement('table');
     t.innerHTML='<tr><th>#</th><th>Name</th><th class="r">Found</th><th class="r">Time</th><th class="r">Wrong</th></tr>';
     rows.forEach((r,i)=>{const tr=t.insertRow();[i+1,r.name,r.found+'/10',r.time.toFixed(1)+'s',r.wrong].forEach((v,j)=>{const td=tr.insertCell();td.textContent=v;if(j>1)td.className='r'})});

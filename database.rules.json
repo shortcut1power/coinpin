@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "scores": {
+      ".read": true,
+      ".indexOn": ["ts"],
+      "$id": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['name','found','time','wrong','ts'])",
+        "name":  { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
+        "found": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10" },
+        "time":  { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 100000" },
+        "wrong": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "ts":    { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

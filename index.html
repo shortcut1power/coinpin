@@ -66,7 +66,7 @@ function setup(){
 let lbOpen=false,pendingStart=false;
 function resumeTimer(){running=true;seg0=performance.now();raf=requestAnimationFrame(tick)}
 function stopSeg(){if(running){tot+=(performance.now()-seg0)/1000;running=false;cancelAnimationFrame(raf);$('timer').textContent=tot.toFixed(1)}}
-function startRun(){clearTimeout(nextT);round=1;found=0;wrong=0;tot=0;nCur=100;$('wrong').textContent=0;setup()}
+function startRun(){clearTimeout(nextT);round=1;found=0;wrong=0;tot=0;nCur=50;$('wrong').textContent=0;setup()}
 function next(){if(round>=10)finish();else{round++;setup()}}
 function finish(){
   stopSeg();$('rd').textContent=10;
@@ -126,7 +126,7 @@ function ring(it,win){if(!$('circ').checked)return;const e=document.createElemen
   e.style.cssText='width:'+w+'%;height:'+hh+'%;left:'+(it.px/IW*100-w/2)+'%;top:'+(it.py/IH*100-hh/2)+'%';F.append(e)}
 function click(it,e){
   if(!running)return;
-  if(it.t){stopSeg();st.found=true;found++;nCur+=100;$('sc').textContent=found;ring(it,true);
+  if(it.t){stopSeg();st.found=true;found++;nCur+=50;$('sc').textContent=found;ring(it,true);
     reveal();
   }else{wrong++;tot+=PEN;$('wrong').textContent=wrong;const r=F.getBoundingClientRect(),k=view.k;
     const x=document.createElement('div');x.className='x';x.textContent='✗ +'+PEN+'s';x.style.fontSize=(22/k)+'px';x.style.left=(e.clientX-r.left)/k+'px';x.style.top=(e.clientY-r.top)/k+'px';F.append(x);setTimeout(()=>x.remove(),600)}
